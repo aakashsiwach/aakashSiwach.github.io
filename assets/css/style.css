@@ -238,7 +238,14 @@ header.nav {
 /* ---------- Projects ---------- */
 .proj-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; }
 .proj { position: relative; overflow: hidden; }
-.proj .badge-live { position: absolute; top: 16px; right: 16px; font-size: 0.72rem; }
+.proj .badge-live {
+  position: static;
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 14px auto;
+  font-size: 0.72rem;
+}
 .proj h3 { font-size: 1.22rem; display: flex; align-items: center; gap: 10px; }
 .proj .ico { width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; font-size: 1.3rem; color: #04121a; background: var(--grad); flex: none; }
 .proj p { color: var(--muted); font-size: 0.95rem; }
