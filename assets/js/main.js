@@ -58,35 +58,29 @@
   const revealEls = $$(".reveal");
   if (reduceMotion) {
     revealEls.forEach(el => el.classList.add("in"));
-    animateBars(); animateCounts();
+    animateCounts();
   } else {
     const io = new IntersectionObserver((entries, obs) => {
       entries.forEach(e => {
         if (e.isIntersecting) {
           e.target.classList.add("in");
-          if (e.target.querySelector?.("[data-count]") || e.target.matches?.("[data-count]")) {}
           obs.unobserve(e.target);
         }
       });
-    }, { threshold: 0.16 });
+    }, { threshold: 0.05 });
     revealEls.forEach(el => io.observe(el));
 
-    // bars + counters trigger when their section enters
+    // counters trigger when stats section enters
     const trigger = new IntersectionObserver((entries, obs) => {
       entries.forEach(e => {
         if (!e.isIntersecting) return;
-        if (e.target.querySelector(".bar > span")) animateBars(e.target);
         if (e.target.querySelector("[data-count]")) animateCounts(e.target);
         obs.unobserve(e.target);
       });
     }, { threshold: 0.3 });
-    ["#skills", "#codeatlas"].forEach(id => { const el = $(id); if (el) trigger.observe(el); });
     $$(".stats").forEach(s => trigger.observe(s));
   }
 
-  function animateBars(scope = document) {
-    $$(".bar > span", scope).forEach(s => { s.style.width = (s.dataset.w || 0) + "%"; });
-  }
   function animateCounts(scope = document) {
     $$("[data-count]", scope).forEach(el => {
       const target = parseFloat(el.dataset.count);
@@ -106,7 +100,7 @@
 
   /* ---------- Card spotlight (follows pointer) ---------- */
   if (!reduceMotion && matchMedia("(hover: hover)").matches) {
-    $$(".card, .featured").forEach(el => {
+    $$(".card").forEach(el => {
       el.addEventListener("pointermove", e => {
         const r = el.getBoundingClientRect();
         el.style.setProperty("--mx", `${e.clientX - r.left}px`);
@@ -142,11 +136,11 @@
   }
 
   /* ---------- Download CV (PDF file) ---------- */
-  const RESUME_URL = "assets/Aakash_Siwach_Resume_SDE2.pdf";
+  const RESUME_URL = "assets/Aakash_Siwach_Resume.pdf";
   const downloadCV = () => {
     const a = document.createElement("a");
     a.href = RESUME_URL;
-    a.download = "Aakash_Siwach_Resume_SDE2.pdf";
+    a.download = "Aakash_Siwach_Resume.pdf";
     a.rel = "noopener";
     document.body.appendChild(a);
     a.click();
@@ -298,13 +292,12 @@
     termBody.scrollTop = termBody.scrollHeight;
   };
   const commands = {
-    help: () => `Available: <span class="pl">about, skills, experience, projects, codeatlas, social, school, game, clear, sudo, exit</span>`,
+    help: () => `Available: <span class="pl">about, skills, experience, projects, social, school, game, clear, sudo, exit</span>`,
     about: () => "Aakash Siwach — SDE II / Former Project Lead, 5 yrs 5 mos (Jun 2021–Nov 2026). Java · Spring Boot · Python/FastAPI · React · AWS · AI agents. Immediate joiner, Meerut (Open to Relocation).",
     skills: () => "Java/Spring Boot, Microservices, Python/FastAPI, React/TS, Node.js, Playwright, AI agents, MCP, RAG (hybrid search, rerankers, Qdrant), AWS, SQL+NoSQL, Docker, CI/CD.",
     experience: () => "SDE II / Project Lead @ Innostax (Jun 2025–Nov 2026) · SDE I (2022–2025) · Associate SE (2022) · Paramarsh Informatics (2021–2022).",
-    projects: () => '<a href="https://github.com/aakashsiwach/codeatlas-rag" target="_blank" rel="noopener">CodeAtlas</a> (RAG for Java codebases) · Tendable (led team of 9+) · AI-driven QA Scanner · dev-harness (Claude Code plugin) · Bancstac payments · SafariNow · TravelStart · New Era World School (live).',
-    codeatlas: () => { document.querySelector("#codeatlas")?.scrollIntoView({ behavior: "smooth" }); return 'RAG for Java codebases with file-and-line citations → <a href="https://github.com/aakashsiwach/codeatlas-rag" target="_blank" rel="noopener">github.com/aakashsiwach/codeatlas-rag</a>'; },
-    social: () => 'github.com/aakashsiwach · linkedin.com/in/aakashsiwach',
+    projects: () => '<a href="https://github.com/aakashsiwach/codeatlas-rag" target="_blank" rel="noopener">CodeAtlas</a> · Cerepath &amp; Guardian · Artificial Human · JobPilot MCP · ScaleTest MCP · QA Scanner · Tendable · Bancstac · Interviews Learning.',
+    social: () => 'github.com/aakashsiwach · linkedin.com/in/aakashsiwach · hackerrank.com/profile/aakashsiwach',
     school: () => 'I build & maintain → <a href="https://neweraworldschool.in/" target="_blank" rel="noopener">neweraworldschool.in</a>',
     game: () => { document.querySelector("#games").scrollIntoView({ behavior: "smooth" }); return "Loading games… 🎮"; },
     sudo: () => "Nice try 😏 — you don't have permission to hire yourself.",

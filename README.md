@@ -1,65 +1,36 @@
 # Aakash Siwach — Portfolio
 
-Animated, SEO-optimized personal portfolio built with **vanilla HTML, CSS & JavaScript** — no build step, no framework. Deployed on **GitHub Pages** at <https://aakashsiwach.github.io/>.
+Personal portfolio for **Aakash Siwach** — Software Development Engineer (SDE II) & Former Project Lead, built with **vanilla HTML, CSS & JavaScript** (no build step) and deployed on **GitHub Pages** at <https://aakashsiwach.github.io/>.
 
-## ✨ Features
+## Features
 
-- **Modern UI** — floating glass navbar, gradient-bordered cards with a pointer-following spotlight, grid backdrop.
-- **Animation** — particle-network canvas background, hero typing effect, scroll-reveal, animated counters & skill bars, shimmer gradients.
-- **Technical** — semantic HTML, accessible markup, `prefers-reduced-motion` support, theme toggle (dark/light, persisted), mobile nav, scroll-progress bar.
-- **SEO** — full meta tags, Open Graph + Twitter cards, JSON-LD `Person` structured data, `sitemap.xml`, `robots.txt`, canonical URL, web manifest, OG cover image.
-- **Reach companies** — "Open to opportunities" badge, prominent **Hire me** CTA, one-click **Download CV** (real PDF file), and a no-backend contact form (`mailto:`).
-- **Games & fun** — three hand-built games + easter eggs:
-  - 🐞 **Bug Squasher** — 30s reaction game (golden bugs = +5).
-  - ⌨️ **Code Typing Speed Test** — WPM + accuracy on real code snippets.
-  - 🃏 **Tech Memory Match** — flip-card matching of tech logos.
-  - Hidden **terminal** (press `~`, type `help`) and the **Konami code** (`↑↑↓↓←→←→BA`) confetti.
-- **Featured build** — a dedicated section for [CodeAtlas](https://github.com/aakashsiwach/codeatlas-rag), an open-source RAG assistant for Java/Spring Boot codebases with file-and-line citations, hybrid retrieval, reranking, a code graph and a held-out evaluation.
-- **Live project** — links to [neweraworldschool.in](https://neweraworldschool.in/), which Aakash builds & maintains.
+- **Executive Theme** — obsidian slate dark theme & clean light theme toggle, architectural grid backdrop, and responsive mobile navigation.
+- **Unified Projects & Repositories** — filterable showcase covering open-source GitHub repositories (`CodeAtlas`, `Cerepath`, `CEREPATH Guardian`, `Artificial Human`, `JobPilot MCP`, `ScaleTest MCP`, `AI Document Analyzer`, `TaintMap`, `MergeWorthy`, `Interviews Learning`, `Test Case Management`, `Shubh Nimantran`, etc.) alongside production enterprise work (`QA Scanner`, `Bancstac`, `Tendable`).
+- **Resume & Profiles** — single up-to-date resume PDF ([Aakash_Siwach_Resume.pdf](assets/Aakash_Siwach_Resume.pdf)), `mailto:` contact form, plus GitHub, LinkedIn, and HackerRank profile links.
+- **Interactive Lab & Interview Prep** — three vanilla JS mini-apps (Bug Squasher, Code Typing Speed Test, Stack Memory Match), hidden CLI terminal (`~`, type `help`), Konami code confetti, and the standalone [Interview Prep Hub](interview/).
 
-
-## 🗂️ Recent open-source projects
-
-- [scaletest-mcp](https://github.com/aakashsiwach/scaletest-mcp) — MCP-based load and reliability testing toolkit.
-- [ai-document-analyzer](https://github.com/aakashsiwach/ai-document-analyzer) — AI-powered document analysis application.
-- [testcase-management](https://github.com/aakashsiwach/testcase-management) — Full-stack test case management application.
-- [shubh-nimantran](https://github.com/aakashsiwach/shubh-nimantran) — Animated digital invitation and wedding card platform.
-- [mergeworthy](https://github.com/aakashsiwach/mergeworthy) — Git workflow / merge-readiness developer tooling.
-- [taintmap](https://github.com/aakashsiwach/taintmap) — Security-oriented taint analysis and mapping tool.
-- [codeatlas-rag](https://github.com/aakashsiwach/codeatlas-rag) — RAG assistant for codebases with cited answers.
-
-## 📂 Structure
+## Structure
 
 ```
 .
-├── index.html              # main single-page portfolio
-├── 404.html                # custom not-found page
-├── robots.txt              # crawler rules
-├── sitemap.xml             # search-engine sitemap
-├── site.webmanifest        # PWA / install metadata
-├── .nojekyll               # serve assets/ untouched on Pages
+├── index.html                      # main single-page portfolio
+├── 404.html                        # custom not-found page
+├── robots.txt                      # crawler rules
+├── sitemap.xml                     # search-engine sitemap
+├── site.webmanifest                # PWA metadata
+├── .nojekyll                       # serve assets untouched on Pages
+├── interview/                      # standalone interview study plan app
 └── assets/
-    ├── Aakash_Siwach_Resume_SDE2.pdf         # downloadable resume (SDE II)
-    ├── Aakash_Siwach_Resume.pdf              # downloadable resume (AI Engineer)
-    ├── Aakash_Siwach_Resume_Full_Stack.pdf   # full-stack resume
-    ├── Aakash_Siwach_Cover_Letter.pdf        # cover letter
-    ├── css/style.css       # all styling + design tokens
-    ├── js/main.js          # animations, nav, theme, terminal, easter eggs
-    ├── js/games.js         # the three mini-games
-    ├── img/og-cover.jpg    # social share image (1200x630)
-    └── img/profile.jpg     # hero / structured-data photo
+    ├── Aakash_Siwach_Resume.pdf    # latest 1-page SDE II resume
+    ├── css/style.css               # theme tokens & responsive styles
+    ├── js/main.js                  # animations, filters, theme, terminal
+    ├── js/games.js                 # interactive lab mini-games
+    ├── img/og-cover.jpg            # social share image (1200x630)
+    └── img/profile.jpg             # portrait photo
 ```
 
-## 🚀 Deploy
-
-Pushing to `main` triggers the GitHub Actions Pages workflow. No build needed — static files are served as-is.
-
-To run locally, just open `index.html`, or serve the folder:
+## Local Preview
 
 ```bash
-python -m http.server 8080   # then visit http://localhost:8080
+python -m http.server 8080   # visit http://localhost:8080
 ```
-
-## 🔧 Updating content
-
-All copy lives in `index.html`. Update the JSON-LD block and `<meta>` tags if your title/role changes, and bump `<lastmod>` in `sitemap.xml`.
