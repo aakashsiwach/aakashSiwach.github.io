@@ -117,8 +117,12 @@
 
   /* ---------- Hero typing effect ---------- */
   const phrases = [
-    "scalable backends.", "RAG that cites its sources.", "AI-driven QA tools.", "payment gateways.",
-    "Spring Boot microservices.", "fast apps in React.", "teams that ship."
+    "Java & Spring Boot microservices.",
+    "Python & FastAPI AI platforms.",
+    "citation-backed RAG systems.",
+    "low-latency payment gateways.",
+    "scalable React & TypeScript apps.",
+    "high-ownership engineering teams."
   ];
   const typedEl = $("#typed");
   if (typedEl && !reduceMotion) {
@@ -138,11 +142,11 @@
   }
 
   /* ---------- Download CV (PDF file) ---------- */
-  const RESUME_URL = "assets/Aakash_Siwach_Resume.pdf";
+  const RESUME_URL = "assets/Aakash_Siwach_Resume_SDE2.pdf";
   const downloadCV = () => {
     const a = document.createElement("a");
     a.href = RESUME_URL;
-    a.download = "Aakash_Siwach_Resume.pdf";
+    a.download = "Aakash_Siwach_Resume_SDE2.pdf";
     a.rel = "noopener";
     document.body.appendChild(a);
     a.click();
@@ -151,6 +155,19 @@
   };
   $("#cvBtn")?.addEventListener("click", downloadCV);
   $("#cvBtn2")?.addEventListener("click", downloadCV);
+
+  /* ---------- Project category filters ---------- */
+  const filterBtns = $$(".filter-btn");
+  const projCards = $$(".proj[data-cat]");
+  filterBtns.forEach(btn => btn.addEventListener("click", () => {
+    filterBtns.forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    const cat = btn.dataset.filter;
+    projCards.forEach(card => {
+      const cats = (card.dataset.cat || "").split(/\s+/);
+      card.classList.toggle("is-hidden", cat !== "all" && !cats.includes(cat));
+    });
+  }));
 
   /* ---------- Contact form (mailto, no backend) ---------- */
   const form = $("#contactForm");
@@ -182,8 +199,8 @@
   if (canvas && !reduceMotion) {
     const ctx = canvas.getContext("2d");
     let w, h, pts, raf;
-    const COUNT = () => Math.min(90, Math.floor(window.innerWidth / 16));
-    const accent = () => getComputedStyle(root).getPropertyValue("--accent").trim() || "#22d3ee";
+    const COUNT = () => Math.min(55, Math.floor(window.innerWidth / 28));
+    const accent = () => getComputedStyle(root).getPropertyValue("--accent").trim() || "#38bdf8";
     function resize() {
       w = canvas.width = window.innerWidth * devicePixelRatio;
       h = canvas.height = window.innerHeight * devicePixelRatio;
@@ -191,9 +208,9 @@
       canvas.style.height = window.innerHeight + "px";
       pts = Array.from({ length: COUNT() }, () => ({
         x: Math.random() * w, y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.25 * devicePixelRatio,
-        vy: (Math.random() - 0.5) * 0.25 * devicePixelRatio,
-        r: (Math.random() * 1.6 + 0.6) * devicePixelRatio
+        vx: (Math.random() - 0.5) * 0.16 * devicePixelRatio,
+        vy: (Math.random() - 0.5) * 0.16 * devicePixelRatio,
+        r: (Math.random() * 1.2 + 0.5) * devicePixelRatio
       }));
     }
     const mouse = { x: -9999, y: -9999 };
@@ -207,23 +224,25 @@
         if (p.x < 0 || p.x > w) p.vx *= -1;
         if (p.y < 0 || p.y > h) p.vy *= -1;
         ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = col + "cc"; ctx.fill();
+        ctx.globalAlpha = 0.35;
+        ctx.fillStyle = col; ctx.fill();
+        ctx.globalAlpha = 1;
       }
-      const linkDist = 130 * devicePixelRatio;
+      const linkDist = 115 * devicePixelRatio;
       for (let i = 0; i < pts.length; i++) {
         for (let j = i + 1; j < pts.length; j++) {
           const a = pts[i], b = pts[j];
           const d = Math.hypot(a.x - b.x, a.y - b.y);
           if (d < linkDist) {
-            ctx.globalAlpha = (1 - d / linkDist) * 0.5;
+            ctx.globalAlpha = (1 - d / linkDist) * 0.18;
             ctx.strokeStyle = col; ctx.lineWidth = devicePixelRatio * 0.5;
             ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
             ctx.globalAlpha = 1;
           }
         }
         const dm = Math.hypot(pts[i].x - mouse.x, pts[i].y - mouse.y);
-        if (dm < linkDist * 1.4) {
-          ctx.globalAlpha = (1 - dm / (linkDist * 1.4)) * 0.6;
+        if (dm < linkDist * 1.3) {
+          ctx.globalAlpha = (1 - dm / (linkDist * 1.3)) * 0.25;
           ctx.strokeStyle = col; ctx.beginPath();
           ctx.moveTo(pts[i].x, pts[i].y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
           ctx.globalAlpha = 1;
@@ -280,10 +299,10 @@
   };
   const commands = {
     help: () => `Available: <span class="pl">about, skills, experience, projects, codeatlas, social, school, game, clear, sudo, exit</span>`,
-    about: () => "Aakash Siwach — Project Lead / SDE II, 5+ yrs. Java · Spring Boot · Python/FastAPI · React · AWS · AI agents. Based in Gurugram, India.",
+    about: () => "Aakash Siwach — SDE II / Former Project Lead, 5 yrs 5 mos (Jun 2021–Nov 2026). Java · Spring Boot · Python/FastAPI · React · AWS · AI agents. Immediate joiner, Meerut (Open to Relocation).",
     skills: () => "Java/Spring Boot, Microservices, Python/FastAPI, React/TS, Node.js, Playwright, AI agents, MCP, RAG (hybrid search, rerankers, Qdrant), AWS, SQL+NoSQL, Docker, CI/CD.",
-    experience: () => "SDE II / Project Lead @ Innostax (Jun 2025–now) · SDE I (2022–2025) · Associate SE (2022) · Paramarsh Informatics (2021–2022).",
-    projects: () => '<a href="https://github.com/aakashsiwach/codeatlas-rag" target="_blank" rel="noopener">CodeAtlas</a> (RAG for Java codebases) · Tendable (lead) · AI-driven QA Scanner · dev-harness (Claude Code plugin) · Bancstac payments · SafariNow · TravelStart · New Era World School (live).',
+    experience: () => "SDE II / Project Lead @ Innostax (Jun 2025–Nov 2026) · SDE I (2022–2025) · Associate SE (2022) · Paramarsh Informatics (2021–2022).",
+    projects: () => '<a href="https://github.com/aakashsiwach/codeatlas-rag" target="_blank" rel="noopener">CodeAtlas</a> (RAG for Java codebases) · Tendable (led team of 9+) · AI-driven QA Scanner · dev-harness (Claude Code plugin) · Bancstac payments · SafariNow · TravelStart · New Era World School (live).',
     codeatlas: () => { document.querySelector("#codeatlas")?.scrollIntoView({ behavior: "smooth" }); return 'RAG for Java codebases with file-and-line citations → <a href="https://github.com/aakashsiwach/codeatlas-rag" target="_blank" rel="noopener">github.com/aakashsiwach/codeatlas-rag</a>'; },
     social: () => 'github.com/aakashsiwach · linkedin.com/in/aakashsiwach',
     school: () => 'I build & maintain → <a href="https://neweraworldschool.in/" target="_blank" rel="noopener">neweraworldschool.in</a>',
